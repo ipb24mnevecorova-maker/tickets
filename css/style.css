@@ -1,0 +1,121 @@
+:root {
+  --ink: #1d1b2e;
+  --muted: #6b6880;
+  --line: #e4e0d6;
+  --accent: #e4572e;
+  --ok: #1f8a5b;
+  --warn: #9a6200;
+  --bad: #b3342f;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: #f6f4ef; }
+h1, h2, h3, h4 { margin: 0 0 .5em; }
+a { color: var(--accent); }
+main { padding: 32px 0; min-height: 70vh; }
+.container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+.muted, .page-head p, .back-link { color: var(--muted); }
+.back-link { display: inline-block; margin-bottom: 12px; text-decoration: none; }
+.page-head { margin-bottom: 24px; }
+
+.navbar { background: var(--ink); }
+.navbar-inner { display: flex; justify-content: space-between; align-items: center; min-height: 56px; }
+.brand { color: #fff; font-weight: 800; font-size: 1.2rem; text-decoration: none; }
+.brand span { color: var(--accent); }
+.nav-links { display: flex; align-items: center; gap: 12px; }
+.nav-links a { color: #ccc; text-decoration: none; }
+.nav-links a.active, .nav-links a:hover { color: #fff; }
+.inline-form { display: inline; margin: 0; }
+
+.card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+.alert { padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-weight: 600; }
+.alert-error { background: #fbe7e6; color: var(--bad); }
+.alert-notice { background: #e4f4ec; color: var(--ok); }
+
+.btn { display: inline-block; padding: 10px 18px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font: inherit; font-weight: 700; text-decoration: none; text-align: center; cursor: pointer; }
+.btn:disabled { background: #ccc; cursor: not-allowed; }
+.btn-block { display: block; width: 100%; }
+.btn-sm { padding: 6px 12px; font-size: .9rem; }
+.btn-ghost { background: none; color: var(--ink); border: 1px solid var(--line); }
+.navbar .btn-ghost { color: #ccc; border-color: #666; }
+.btn-danger { background: var(--bad); }
+.btn-ok { background: var(--ok); }
+
+.field { margin-bottom: 14px; }
+.field label { display: block; margin-bottom: 4px; font-weight: 600; }
+input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="datetime-local"], select {
+  width: 100%; padding: 9px 10px; font: inherit; border: 1px solid #ccc; border-radius: 6px;
+}
+
+.badge { padding: 2px 10px; border-radius: 99px; font-size: .8rem; font-weight: 700; background: #ebe9f1; color: #55526a; }
+.badge-paid, .badge-issued, .badge-available { background: #e4f4ec; color: var(--ok); }
+.badge-pending, .badge-held, .badge-authorized { background: #fdf1d9; color: var(--warn); }
+.badge-failed { background: #fbe7e6; color: var(--bad); }
+
+.concert-list { display: grid; gap: 16px; }
+.concert-card { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; }
+.date-tile { width: 64px; padding: 10px 0; text-align: center; border-radius: 10px; background: var(--ink); color: #fff; }
+.date-tile .day { display: block; font-size: 1.5rem; font-weight: 800; }
+.date-tile .month { display: block; font-size: .8rem; text-transform: uppercase; color: var(--accent); }
+.concert-body h2, .concert-body p { margin: 0 0 4px; }
+.artist { font-weight: 600; }
+.meta, .meter-label { color: var(--muted); font-size: .9rem; }
+.meter { height: 8px; margin-top: 10px; border-radius: 99px; background: #ebe9f1; overflow: hidden; }
+.meter-fill { height: 100%; background: var(--accent); }
+.empty { text-align: center; color: var(--muted); }
+
+.show-layout { display: grid; grid-template-columns: 1fr 320px; gap: 24px; align-items: start; }
+.summary-line { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line); }
+.summary-line.total { font-weight: 800; }
+.stage { max-width: 360px; margin: 0 auto 20px; padding: 6px; text-align: center; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); border-bottom: 4px solid var(--ink); }
+.seat-map { overflow-x: auto; }
+.seat-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.seat-row-label { width: 50px; font-weight: 700; color: var(--muted); }
+.seat-row-seats { display: flex; flex-wrap: wrap; gap: 6px; }
+.seat { position: relative; cursor: pointer; }
+.seat input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: inherit; }
+.seat span { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1.5px solid #b9b3a3; border-radius: 8px; background: #fff; font-size: .8rem; font-weight: 700; }
+.seat input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+.seat-held, .seat-sold { cursor: not-allowed; }
+.seat-held span { background: #fdf1d9; border-color: #e8c97d; color: var(--warn); }
+.seat-sold span { background: #e6e3da; border-color: #d3cfc2; color: #999; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; font-size: .85rem; color: var(--muted); }
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-dot { width: 14px; height: 14px; border: 1.5px solid #b9b3a3; border-radius: 4px; background: #fff; }
+.legend-dot.selected { background: var(--accent); border-color: var(--accent); }
+.legend-dot.held { background: #fdf1d9; border-color: #e8c97d; }
+.legend-dot.sold { background: #e6e3da; border-color: #d3cfc2; }
+
+.order-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; margin-bottom: 24px; }
+.details { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; margin: 0; }
+.details dt { color: var(--muted); font-weight: 600; }
+.details dd { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ticket-list { list-style: none; margin: 0; padding: 0; }
+.ticket-list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.ticket-list li:first-child { border-top: 0; padding-top: 0; }
+.ticket-seat { font-weight: 700; }
+.ticket-meta { font-size: .85rem; color: var(--muted); }
+.ticket-right { text-align: right; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-bottom: 28px; }
+.stat-value { font-size: 2rem; font-weight: 800; }
+.stat-label { color: var(--muted); }
+.section-title { margin: 32px 0 12px; }
+.table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+th { font-size: .78rem; text-transform: uppercase; color: var(--muted); }
+tbody tr:last-child td { border-bottom: 0; }
+.forms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; align-items: start; }
+.plain-list { margin: 0 0 16px; padding-left: 18px; color: var(--muted); }
+
+.auth-wrap { max-width: 400px; margin: 40px auto 0; }
+.not-found { text-align: center; padding: 50px 0; }
+.not-found .code { font-size: 5rem; font-weight: 800; color: var(--accent); }
+
+@media (max-width: 800px) {
+  .show-layout, .order-layout { grid-template-columns: 1fr; }
+  .concert-card { grid-template-columns: auto 1fr; }
+  .concert-action { grid-column: 1 / -1; }
+}
